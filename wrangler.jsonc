@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tiptap-shadcn",
+  "compatibility_date": "2026-11-28",
+  // Static site from `next build` (output: "export"). No server code.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
