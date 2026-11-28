@@ -1,0 +1,642 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "tiptap-shadcn",
+  "homepage": "http://localhost:3000",
+  "items": [
+    {
+      "name": "simple-editor",
+      "type": "registry:block",
+      "title": "Simple Editor (shadcn)",
+      "description": "Tiptap's Simple Editor built on shadcn components and theme tokens. Follows any shadcn theme in light and dark mode, with no Sass and no global styles.",
+      "dependencies": [
+        "@tiptap/core@^3.35.1",
+        "@tiptap/extension-find-and-replace@^3.35.1",
+        "@tiptap/extension-highlight@^3.35.1",
+        "@tiptap/extension-horizontal-rule@^3.35.1",
+        "@tiptap/extension-image@^3.35.1",
+        "@tiptap/extension-list@^3.35.1",
+        "@tiptap/extension-subscript@^3.35.1",
+        "@tiptap/extension-superscript@^3.35.1",
+        "@tiptap/extension-text-align@^3.35.1",
+        "@tiptap/extension-typography@^3.35.1",
+        "@tiptap/extensions@^3.35.1",
+        "@tiptap/pm@^3.35.1",
+        "@tiptap/react@^3.35.1",
+        "@tiptap/starter-kit@^3.35.1",
+        "lodash.throttle@^4.1.1",
+        "next-themes@^0.4.6",
+        "react-hotkeys-hook@^5.4.0"
+      ],
+      "devDependencies": [
+        "@types/lodash.throttle@^4.1.9"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "button-group",
+        "card",
+        "dropdown-menu",
+        "input",
+        "input-group",
+        "kbd",
+        "popover",
+        "separator",
+        "switch",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/tiptap-extension/node-background-extension.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-extension/node-background-extension.ts"
+        },
+        {
+          "path": "components/tiptap-icons/align-center-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/align-center-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/align-justify-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/align-justify-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/align-left-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/align-left-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/align-right-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/align-right-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/arrow-left-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/arrow-left-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/arrow-right-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/arrow-right-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/ban-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/ban-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/blockquote-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/blockquote-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/bold-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/bold-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/case-sensitive-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/case-sensitive-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/check-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/check-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/chevron-down-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/chevron-down-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/chevron-up-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/chevron-up-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/close-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/close-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/code-block-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/code-block-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/code2-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/code2-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/corner-down-left-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/corner-down-left-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/external-link-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/external-link-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/heading-five-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/heading-five-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/heading-four-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/heading-four-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/heading-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/heading-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/heading-one-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/heading-one-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/heading-six-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/heading-six-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/heading-three-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/heading-three-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/heading-two-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/heading-two-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/highlighter-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/highlighter-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/image-plus-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/image-plus-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/italic-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/italic-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/link-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/link-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/list-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/list-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/list-ordered-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/list-ordered-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/list-todo-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/list-todo-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/moon-star-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/moon-star-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/redo2-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/redo2-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/search-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/search-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/strike-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/strike-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/subscript-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/subscript-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/sun-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/sun-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/superscript-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/superscript-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/trash-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/trash-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/underline-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/underline-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/undo2-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/undo2-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-icons/whole-word-icon.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-icons/whole-word-icon.tsx"
+        },
+        {
+          "path": "components/tiptap-node-shadcn/image-upload-node/image-upload-node-extension.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-node-shadcn/image-upload-node/image-upload-node-extension.ts"
+        },
+        {
+          "path": "components/tiptap-node-shadcn/image-upload-node/image-upload-node.css",
+          "type": "registry:file",
+          "target": "components/tiptap-node-shadcn/image-upload-node/image-upload-node.css"
+        },
+        {
+          "path": "components/tiptap-node-shadcn/image-upload-node/image-upload-node.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-node-shadcn/image-upload-node/image-upload-node.tsx"
+        },
+        {
+          "path": "components/tiptap-node/horizontal-rule-node/horizontal-rule-node-extension.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-node/horizontal-rule-node/horizontal-rule-node-extension.ts"
+        },
+        {
+          "path": "components/tiptap-templates/simple-shadcn/data/content.json",
+          "type": "registry:file",
+          "target": "components/tiptap-templates/simple-shadcn/data/content.json"
+        },
+        {
+          "path": "components/tiptap-templates/simple-shadcn/editor.css",
+          "type": "registry:file",
+          "target": "components/tiptap-templates/simple-shadcn/editor.css"
+        },
+        {
+          "path": "components/tiptap-templates/simple-shadcn/simple-editor.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-templates/simple-shadcn/simple-editor.tsx"
+        },
+        {
+          "path": "components/tiptap-templates/simple-shadcn/theme-toggle.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-templates/simple-shadcn/theme-toggle.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-primitive-shadcn/as-child.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-primitive-shadcn/as-child.ts"
+        },
+        {
+          "path": "components/tiptap-ui-primitive-shadcn/badge/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-primitive-shadcn/badge/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-primitive-shadcn/button-group/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-primitive-shadcn/button-group/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-primitive-shadcn/button/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-primitive-shadcn/button/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-primitive-shadcn/card/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-primitive-shadcn/card/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-primitive-shadcn/dropdown-menu/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-primitive-shadcn/dropdown-menu/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-primitive-shadcn/input-group/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-primitive-shadcn/input-group/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-primitive-shadcn/input/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-primitive-shadcn/input/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-primitive-shadcn/popover/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-primitive-shadcn/popover/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-primitive-shadcn/separator/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-primitive-shadcn/separator/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-primitive-shadcn/spacer/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-primitive-shadcn/spacer/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-primitive-shadcn/switch/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-primitive-shadcn/switch/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-primitive-shadcn/toolbar/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-primitive-shadcn/toolbar/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/blockquote-button/blockquote-button.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/blockquote-button/blockquote-button.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/blockquote-button/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/blockquote-button/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/blockquote-button/use-blockquote.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/blockquote-button/use-blockquote.ts"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/code-block-button/code-block-button.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/code-block-button/code-block-button.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/code-block-button/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/code-block-button/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/code-block-button/use-code-block.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/code-block-button/use-code-block.ts"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/color-highlight-button/color-highlight-button.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/color-highlight-button/color-highlight-button.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/color-highlight-button/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/color-highlight-button/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/color-highlight-button/use-color-highlight.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/color-highlight-button/use-color-highlight.ts"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/color-highlight-popover/color-highlight-popover.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/color-highlight-popover/color-highlight-popover.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/color-highlight-popover/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/color-highlight-popover/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/heading-button/heading-button.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/heading-button/heading-button.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/heading-button/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/heading-button/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/heading-button/use-heading.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/heading-button/use-heading.ts"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/heading-dropdown-menu/heading-dropdown-menu.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/heading-dropdown-menu/heading-dropdown-menu.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/heading-dropdown-menu/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/heading-dropdown-menu/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/heading-dropdown-menu/use-heading-dropdown-menu.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/heading-dropdown-menu/use-heading-dropdown-menu.ts"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/image-upload-button/image-upload-button.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/image-upload-button/image-upload-button.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/image-upload-button/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/image-upload-button/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/image-upload-button/use-image-upload.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/image-upload-button/use-image-upload.ts"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/link-popover/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/link-popover/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/link-popover/link-popover.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/link-popover/link-popover.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/link-popover/use-link-popover.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/link-popover/use-link-popover.ts"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/list-button/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/list-button/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/list-button/list-button.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/list-button/list-button.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/list-button/use-list.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/list-button/use-list.ts"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/list-dropdown-menu/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/list-dropdown-menu/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/list-dropdown-menu/list-dropdown-menu.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/list-dropdown-menu/list-dropdown-menu.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/list-dropdown-menu/use-list-dropdown-menu.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/list-dropdown-menu/use-list-dropdown-menu.ts"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/mark-button/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/mark-button/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/mark-button/mark-button.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/mark-button/mark-button.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/mark-button/use-mark.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/mark-button/use-mark.ts"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/search-and-replace/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/search-and-replace/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/search-and-replace/search-and-replace.css",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/search-and-replace/search-and-replace.css"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/search-and-replace/search-and-replace.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/search-and-replace/search-and-replace.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/search-and-replace/use-search-and-replace.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/search-and-replace/use-search-and-replace.ts"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/text-align-button/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/text-align-button/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/text-align-button/text-align-button.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/text-align-button/text-align-button.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/text-align-button/use-text-align.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/text-align-button/use-text-align.ts"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/undo-redo-button/index.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/undo-redo-button/index.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/undo-redo-button/undo-redo-button.tsx",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/undo-redo-button/undo-redo-button.tsx"
+        },
+        {
+          "path": "components/tiptap-ui-shadcn/undo-redo-button/use-undo-redo.ts",
+          "type": "registry:file",
+          "target": "components/tiptap-ui-shadcn/undo-redo-button/use-undo-redo.ts"
+        },
+        {
+          "path": "hooks/use-composed-ref.ts",
+          "type": "registry:file",
+          "target": "hooks/use-composed-ref.ts"
+        },
+        {
+          "path": "hooks/use-cursor-visibility.ts",
+          "type": "registry:file",
+          "target": "hooks/use-cursor-visibility.ts"
+        },
+        {
+          "path": "hooks/use-element-rect.ts",
+          "type": "registry:file",
+          "target": "hooks/use-element-rect.ts"
+        },
+        {
+          "path": "hooks/use-is-breakpoint.ts",
+          "type": "registry:file",
+          "target": "hooks/use-is-breakpoint.ts"
+        },
+        {
+          "path": "hooks/use-menu-navigation.ts",
+          "type": "registry:file",
+          "target": "hooks/use-menu-navigation.ts"
+        },
+        {
+          "path": "hooks/use-throttled-callback.ts",
+          "type": "registry:file",
+          "target": "hooks/use-throttled-callback.ts"
+        },
+        {
+          "path": "hooks/use-tiptap-editor.ts",
+          "type": "registry:file",
+          "target": "hooks/use-tiptap-editor.ts"
+        },
+        {
+          "path": "hooks/use-unmount.ts",
+          "type": "registry:file",
+          "target": "hooks/use-unmount.ts"
+        },
+        {
+          "path": "hooks/use-window-size.ts",
+          "type": "registry:file",
+          "target": "hooks/use-window-size.ts"
+        },
+        {
+          "path": "lib/tiptap-utils.ts",
+          "type": "registry:file",
+          "target": "lib/tiptap-utils.ts"
+        },
+        {
+          "path": "app/shadcn/page.tsx",
+          "target": "app/editor/page.tsx",
+          "type": "registry:page"
+        }
+      ],
+      "docs": "Requires a shadcn project using a Base UI style (base-nova, base-*). Open /editor to see it. Wrap your app in next-themes' ThemeProvider (attribute=\"class\") for the theme toggle."
+    }
+  ]
+}

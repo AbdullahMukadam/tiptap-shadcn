@@ -1,21 +1,70 @@
-# Next.js template
+# tiptap-shadcn
 
-This is a Next.js template with shadcn/ui.
-
-## Adding components
-
-To add components to your app, run the following command:
+[Tiptap's Simple Editor](https://tiptap.dev/docs/ui-components/templates/simple-editor), rebuilt on **shadcn/ui** components and theme tokens. It follows whatever shadcn theme your app uses, in light and dark mode, and installs with one command:
 
 ```bash
-npx shadcn@latest add button
+npx shadcn@latest add <registry-url>/r/simple-editor.json
 ```
 
-This will place the ui components in the `components` directory.
+Then open `/editor`.
 
-## Using components
+> Requires a shadcn project using a **Base UI** style (`base-nova`, `base-*`). Radix-based styles aren't supported yet.
 
-To use the components in your app, import them as follows:
+## Why
 
-```tsx
-import { Button } from "@/components/ui/button";
+The stock template is great, but in a shadcn app it brings its own design system:
+
+- **Ignores your theme.** Its 29 SCSS files use their own `--tt-*` palette and none of shadcn's tokens.
+- **Restyles your whole app.** It styles `body`, `html` and `*` globally (Inter font, white background, scrollbars) and loads fonts from Google.
+- **Two dark-mode systems.** Its toggle flips `.dark` by hand and ignores `next-themes`.
+- **Duplicate components.** It ships its own button, dropdown, popover and tooltip on Radix, next to shadcn's.
+- **Needs Sass**, and assumes it owns the whole viewport.
+
+This version keeps Tiptap's editor logic and replaces how it looks:
+
+| | Stock template | This repo |
+|---|---|---|
+| Colors, radius, fonts | `--tt-*` palette | shadcn tokens only |
+| Global styles | `body`, `html`, `*` | none, scoped to the editor |
+| UI primitives | own Radix-based set | your shadcn components |
+| Dark mode | own toggle | `next-themes` |
+| Styling | 29 SCSS files, needs `sass` | plain CSS and Tailwind |
+| Layout | fills the viewport | fills its parent |
+
+## Bugs fixed along the way
+
+- **Task-list checkboxes were invisible.** The template hides the `<input>` and draws a `<span>` next to it, which current `@tiptap/extension-list` no longer renders. The checkbox is now the real input, drawn like shadcn's Checkbox.
+- **Menus closed instantly on Base UI.** Base UI adds focus-guard elements beside open menus, and the toolbar's keyboard navigation focused them. The toolbar now skips them.
+- **Image upload drag-over** used a hardcoded blue. It now uses `--primary`.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
 ```
+
+- `/shadcn`: this version
+- `/simple`: Tiptap's stock template, unchanged, for comparison
+
+## Project layout
+
+| Path | What it is |
+|---|---|
+| `components/tiptap-ui-primitive-shadcn/` | Tiptap's primitive API (Button, Toolbar, DropdownMenu…) rendered with shadcn components |
+| `components/tiptap-ui-shadcn/` | Tiptap's UI components, pointed at those primitives |
+| `components/tiptap-templates/simple-shadcn/` | The editor, `editor.css` and the theme toggle |
+| `components/tiptap-*/` (no suffix) | The stock template, kept for comparison |
+| `scripts/generate-registry.mjs` | Builds `registry.json` by following the editor's imports |
+
+## Build the registry
+
+```bash
+REGISTRY_URL=https://your-site.example npm run registry:build
+```
+
+This writes `registry.json` and `public/r/simple-editor.json`. Deploy the site and the registry is served from `/r/`.
+
+## Credits
+
+Built on [Tiptap](https://tiptap.dev)'s MIT-licensed Simple Editor template and UI components, © Tiptap GmbH. See [LICENSE](./LICENSE).
