@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "tiptap-shadcn",
-  "homepage": "http://localhost:3000",
+  "homepage": "https://tiptap-shadcn.abdullahmukadam21.workers.dev",
   "items": [
     {
       "name": "simple-editor",

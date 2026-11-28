@@ -3,10 +3,10 @@
 [Tiptap's Simple Editor](https://tiptap.dev/docs/ui-components/templates/simple-editor), rebuilt on **shadcn/ui** components and theme tokens. It follows whatever shadcn theme your app uses, in light and dark mode, and installs with one command:
 
 ```bash
-npx shadcn@latest add <registry-url>/r/simple-editor.json
+npx shadcn@latest add https://tiptap-shadcn.abdullahmukadam21.workers.dev/r/simple-editor.json
 ```
 
-Then open `/editor`.
+Then open `/editor`. **Live demo:** https://tiptap-shadcn.abdullahmukadam21.workers.dev
 
 > Requires a shadcn project using a **Base UI** style (`base-nova`, `base-*`). Radix-based styles aren't supported yet.
 
@@ -60,10 +60,11 @@ npm run dev
 ## Build the registry
 
 ```bash
-REGISTRY_URL=https://your-site.example npm run registry:build
+npm run registry:build   # writes registry.json and public/r/*.json
+npm run deploy           # builds the static site and deploys it to Cloudflare
 ```
 
-This writes `registry.json` and `public/r/simple-editor.json`. Deploy the site and the registry is served from `/r/`.
+The site is a static export (`output: "export"`) served by a Cloudflare Worker with static assets (`wrangler.jsonc`), so the registry is plain files under `/r/`. For a custom domain, set `REGISTRY_URL` when building.
 
 ## Credits
 

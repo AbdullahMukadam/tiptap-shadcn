@@ -94,8 +94,8 @@ const dependencies = [...packages]
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "tiptap-shadcn",
-  // Set REGISTRY_URL to the deployed site, e.g. https://your-app.vercel.app
-  homepage: process.env.REGISTRY_URL ?? "http://localhost:3000",
+  // The deployed site. Override with REGISTRY_URL for a custom domain.
+  homepage: process.env.REGISTRY_URL ?? "https://tiptap-shadcn.abdullahmukadam21.workers.dev",
   items: [
     {
       name: "simple-editor",
