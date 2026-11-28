@@ -1,0 +1,583 @@
+/*
+ * Simple Editor, shadcn edition: layout and document styles.
+ *
+ * Plain CSS, no Sass. Every color, radius and font comes from the app's
+ * shadcn tokens (--background, --foreground, --primary, --muted, --border,
+ * --radius, --font-*), so the editor follows any shadcn theme, light or dark.
+ * Everything is scoped to `.shadcn-editor`; nothing styles body, html or *.
+ */
+
+/* ------------------------------------------------------------------
+   Highlight colors
+
+   Tiptap stores highlights in the document as `var(--tt-color-highlight-*)`,
+   so these names are part of the content format and are kept. They sit on
+   <html> while the editor is mounted so the swatches in the (portaled)
+   highlight popover resolve too.
+   ------------------------------------------------------------------ */
+
+:root:has(.shadcn-editor) {
+  /* "Default background" swatch: follows the theme in both modes. */
+  --tt-bg-color: var(--background);
+  --tt-bg-color-contrast: var(--border);
+
+  --tt-color-highlight-yellow: #fef9c3;
+  --tt-color-highlight-green: #dcfce7;
+  --tt-color-highlight-blue: #e0f2fe;
+  --tt-color-highlight-purple: #f3e8ff;
+  --tt-color-highlight-red: #ffe4e6;
+  --tt-color-highlight-gray: rgb(248, 248, 247);
+  --tt-color-highlight-brown: rgb(244, 238, 238);
+  --tt-color-highlight-orange: rgb(251, 236, 221);
+  --tt-color-highlight-pink: rgb(252, 241, 246);
+
+  --tt-color-highlight-yellow-contrast: #fbe604;
+  --tt-color-highlight-green-contrast: #c7fad8;
+  --tt-color-highlight-blue-contrast: #ceeafd;
+  --tt-color-highlight-purple-contrast: #e4ccff;
+  --tt-color-highlight-red-contrast: #ffccd0;
+  --tt-color-highlight-gray-contrast: rgba(84, 72, 49, 0.15);
+  --tt-color-highlight-brown-contrast: rgba(210, 162, 141, 0.35);
+  --tt-color-highlight-orange-contrast: rgba(224, 124, 57, 0.27);
+  --tt-color-highlight-pink-contrast: rgba(225, 136, 179, 0.27);
+}
+
+:root.dark:has(.shadcn-editor) {
+  --tt-color-highlight-yellow: #6b6524;
+  --tt-color-highlight-green: #509568;
+  --tt-color-highlight-blue: #6e92aa;
+  --tt-color-highlight-purple: #583e74;
+  --tt-color-highlight-red: #743e42;
+  --tt-color-highlight-gray: rgb(47, 47, 47);
+  --tt-color-highlight-brown: rgb(74, 50, 40);
+  --tt-color-highlight-orange: rgb(92, 59, 35);
+  --tt-color-highlight-pink: rgb(78, 44, 60);
+
+  --tt-color-highlight-yellow-contrast: #58531e;
+  --tt-color-highlight-green-contrast: #47855d;
+  --tt-color-highlight-blue-contrast: #5e86a1;
+  --tt-color-highlight-purple-contrast: #4c3564;
+  --tt-color-highlight-red-contrast: #643539;
+  --tt-color-highlight-gray-contrast: rgba(255, 255, 255, 0.094);
+  --tt-color-highlight-brown-contrast: rgba(184, 101, 69, 0.25);
+  --tt-color-highlight-orange-contrast: rgba(233, 126, 37, 0.2);
+  --tt-color-highlight-pink-contrast: rgba(220, 76, 145, 0.22);
+}
+
+/* ------------------------------------------------------------------
+   Layout: fill the parent, not the viewport
+   ------------------------------------------------------------------ */
+
+.shadcn-editor {
+  --tt-toolbar-height: 2.75rem;
+  --editor-selection: color-mix(in oklab, var(--primary) 22%, transparent);
+
+  position: relative;
+  height: 100%;
+  overflow: auto;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.shadcn-editor .simple-editor-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: 648px;
+  margin: 0 auto;
+}
+
+.shadcn-editor .simple-editor-search-and-replace {
+  position: absolute;
+  top: calc(var(--tt-toolbar-height) + 0.5rem);
+  right: 0.5rem;
+  z-index: 51;
+  max-height: calc(100% - var(--tt-toolbar-height) - 1rem);
+}
+
+/* ------------------------------------------------------------------
+   Document
+   ------------------------------------------------------------------ */
+
+.shadcn-editor .tiptap.ProseMirror {
+  flex: 1;
+  padding: 3rem 3rem 30vh;
+  outline: none;
+  white-space: pre-wrap;
+  caret-color: var(--primary);
+}
+
+.shadcn-editor .tiptap.ProseMirror > * {
+  position: relative;
+}
+
+/* Paragraphs */
+.shadcn-editor .tiptap.ProseMirror p:not(td p):not(th p) {
+  font-size: 1rem;
+  font-weight: normal;
+  line-height: 1.6;
+}
+
+.shadcn-editor .tiptap.ProseMirror p:not(:first-child):not(td p):not(th p) {
+  margin-top: 1.25rem;
+}
+
+/* Headings */
+.shadcn-editor .tiptap.ProseMirror :is(h1, h2, h3, h4) {
+  position: relative;
+  color: inherit;
+  font-style: inherit;
+  letter-spacing: -0.01em;
+}
+
+.shadcn-editor .tiptap.ProseMirror h1 {
+  margin-top: 3em;
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+.shadcn-editor .tiptap.ProseMirror h2 {
+  margin-top: 2.5em;
+  font-size: 1.25em;
+  font-weight: 700;
+}
+
+.shadcn-editor .tiptap.ProseMirror h3 {
+  margin-top: 2em;
+  font-size: 1.125em;
+  font-weight: 600;
+}
+
+.shadcn-editor .tiptap.ProseMirror h4 {
+  margin-top: 2em;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.shadcn-editor .tiptap.ProseMirror > :is(h1, h2, h3, h4):first-child,
+.shadcn-editor .tiptap.ProseMirror > .ProseMirror-widget + :is(h1, h2, h3, h4) {
+  margin-top: 0;
+}
+
+/* Links, marks */
+.shadcn-editor .tiptap.ProseMirror a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.shadcn-editor .tiptap.ProseMirror a span,
+.shadcn-editor .tiptap.ProseMirror u span {
+  text-decoration: underline;
+}
+
+.shadcn-editor .tiptap.ProseMirror s span {
+  text-decoration: line-through;
+}
+
+.shadcn-editor .tiptap.ProseMirror mark {
+  border-radius: calc(var(--radius) * 0.25);
+  padding-inline: 0.1em;
+  color: inherit;
+}
+
+/* Blockquote */
+.shadcn-editor .tiptap.ProseMirror blockquote {
+  position: relative;
+  margin: 1.5rem 0;
+  padding: 0.375em 0 0.375em 1em;
+}
+
+.shadcn-editor .tiptap.ProseMirror blockquote p {
+  margin-top: 0;
+}
+
+.shadcn-editor .tiptap.ProseMirror blockquote::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.25em;
+  background-color: var(--foreground);
+}
+
+/* Code */
+.shadcn-editor .tiptap.ProseMirror code {
+  padding: 0.1em 0.25em;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.75);
+  background-color: var(--muted);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  line-height: 1.4;
+}
+
+.shadcn-editor .tiptap.ProseMirror pre {
+  margin: 1.5em 0;
+  padding: 1em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: color-mix(in oklab, var(--muted) 60%, transparent);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.shadcn-editor .tiptap.ProseMirror pre code {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  color: inherit;
+  -webkit-text-fill-color: inherit;
+}
+
+/* Horizontal rule */
+.shadcn-editor .tiptap.ProseMirror hr {
+  height: 1px;
+  border: none;
+  background-color: var(--border);
+}
+
+.shadcn-editor .tiptap.ProseMirror [data-type="horizontalRule"] {
+  margin: 2.25em 0;
+  padding: 0.75rem 0;
+}
+
+/* Images */
+.shadcn-editor .tiptap.ProseMirror img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.shadcn-editor .tiptap.ProseMirror p > img {
+  display: inline-block;
+}
+
+.shadcn-editor .tiptap.ProseMirror > img:not([data-type="emoji"] img) {
+  margin: 2rem 0;
+  border-radius: var(--radius);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.shadcn-editor
+  .tiptap.ProseMirror
+  img:not([data-type="emoji"] img).ProseMirror-selectednode {
+  outline-color: var(--ring);
+}
+
+.shadcn-editor .tiptap.ProseMirror [data-type="emoji"] img {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  cursor: text;
+}
+
+/* Lists */
+.shadcn-editor .tiptap.ProseMirror :is(ol, ul) {
+  margin: 1.5em 0;
+  padding-left: 1.5em;
+}
+
+.shadcn-editor .tiptap.ProseMirror :is(ol, ul):first-child {
+  margin-top: 0;
+}
+
+.shadcn-editor .tiptap.ProseMirror :is(ol, ul):last-child {
+  margin-bottom: 0;
+}
+
+.shadcn-editor .tiptap.ProseMirror :is(ol, ul) :is(ol, ul) {
+  margin: 0;
+}
+
+.shadcn-editor .tiptap.ProseMirror li p:not(:first-child):not(td p):not(th p) {
+  margin-top: 0;
+}
+
+/* Marker styles cycle every three levels, as in Tiptap's template. */
+.shadcn-editor .tiptap.ProseMirror ol {
+  list-style: decimal;
+}
+.shadcn-editor .tiptap.ProseMirror ol ol {
+  list-style: lower-alpha;
+}
+.shadcn-editor .tiptap.ProseMirror ol ol ol {
+  list-style: lower-roman;
+}
+.shadcn-editor .tiptap.ProseMirror ol ol ol ol {
+  list-style: decimal;
+}
+.shadcn-editor .tiptap.ProseMirror ol ol ol ol ol {
+  list-style: lower-alpha;
+}
+.shadcn-editor .tiptap.ProseMirror ol ol ol ol ol ol {
+  list-style: lower-roman;
+}
+
+.shadcn-editor .tiptap.ProseMirror ul:not([data-type="taskList"]) {
+  list-style: disc;
+}
+.shadcn-editor .tiptap.ProseMirror ul:not([data-type="taskList"]) ul {
+  list-style: circle;
+}
+.shadcn-editor .tiptap.ProseMirror ul:not([data-type="taskList"]) ul ul {
+  list-style: square;
+}
+.shadcn-editor .tiptap.ProseMirror ul:not([data-type="taskList"]) ul ul ul {
+  list-style: disc;
+}
+.shadcn-editor .tiptap.ProseMirror ul:not([data-type="taskList"]) ul ul ul ul {
+  list-style: circle;
+}
+.shadcn-editor
+  .tiptap.ProseMirror
+  ul:not([data-type="taskList"])
+  ul
+  ul
+  ul
+  ul
+  ul {
+  list-style: square;
+}
+
+/*
+ * Task lists. The checkbox is the real <input>, drawn like shadcn's
+ * Checkbox. (Tiptap's template hides the input and draws a sibling <span>,
+ * but current versions of @tiptap/extension-list no longer render that
+ * span, so the stock template shows no checkboxes at all.)
+ */
+.shadcn-editor .tiptap.ProseMirror ul[data-type="taskList"] {
+  padding-left: 0.25em;
+  list-style: none;
+}
+
+.shadcn-editor .tiptap.ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.shadcn-editor .tiptap.ProseMirror ul[data-type="taskList"] li > div {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.shadcn-editor
+  .tiptap.ProseMirror
+  ul[data-type="taskList"]
+  li[data-checked="true"]
+  > div
+  > p {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.shadcn-editor .tiptap.ProseMirror ul[data-type="taskList"] label {
+  display: flex;
+  padding-top: 0.3em;
+  padding-right: 0.5rem;
+  user-select: none;
+}
+
+.shadcn-editor
+  .tiptap.ProseMirror
+  ul[data-type="taskList"]
+  label
+  input[type="checkbox"] {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) * 0.5);
+  background-color: transparent;
+  box-shadow: var(--shadow-xs, none);
+  cursor: pointer;
+  transition:
+    background-color 80ms ease-out,
+    border-color 80ms ease-out;
+}
+
+.dark
+  .shadcn-editor
+  .tiptap.ProseMirror
+  ul[data-type="taskList"]
+  label
+  input[type="checkbox"] {
+  background-color: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+.shadcn-editor
+  .tiptap.ProseMirror
+  ul[data-type="taskList"]
+  label
+  input[type="checkbox"]::before {
+  content: "";
+  width: 0.7em;
+  height: 0.7em;
+  background-color: var(--primary-foreground);
+  opacity: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M21.4142%204.58579C22.1953%205.36683%2022.1953%206.63317%2021.4142%207.41421L10.4142%2018.4142C9.63317%2019.1953%208.36684%2019.1953%207.58579%2018.4142L2.58579%2013.4142C1.80474%2012.6332%201.80474%2011.3668%202.58579%2010.5858C3.36683%209.80474%204.63317%209.80474%205.41421%2010.5858L9%2014.1716L18.5858%204.58579C19.3668%203.80474%2020.6332%203.80474%2021.4142%204.58579Z%22%2F%3E%3C%2Fsvg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M21.4142%204.58579C22.1953%205.36683%2022.1953%206.63317%2021.4142%207.41421L10.4142%2018.4142C9.63317%2019.1953%208.36684%2019.1953%207.58579%2018.4142L2.58579%2013.4142C1.80474%2012.6332%201.80474%2011.3668%202.58579%2010.5858C3.36683%209.80474%204.63317%209.80474%205.41421%2010.5858L9%2014.1716L18.5858%204.58579C19.3668%203.80474%2020.6332%203.80474%2021.4142%204.58579Z%22%2F%3E%3C%2Fsvg%3E")
+    center / contain no-repeat;
+}
+
+.shadcn-editor
+  .tiptap.ProseMirror
+  ul[data-type="taskList"]
+  label
+  input[type="checkbox"]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.shadcn-editor
+  .tiptap.ProseMirror
+  ul[data-type="taskList"]
+  label
+  input[type="checkbox"]:checked::before {
+  opacity: 1;
+}
+
+.shadcn-editor
+  .tiptap.ProseMirror
+  ul[data-type="taskList"]
+  label
+  input[type="checkbox"]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/* Selection */
+.shadcn-editor
+  .tiptap.ProseMirror:not(.readonly):not(.ProseMirror-hideselection)
+  ::selection {
+  background-color: var(--editor-selection);
+}
+
+.shadcn-editor
+  .tiptap.ProseMirror:not(.readonly):not(.ProseMirror-hideselection)
+  .selection::selection {
+  background: transparent;
+}
+
+.shadcn-editor .tiptap.ProseMirror .selection {
+  display: inline;
+  background-color: var(--editor-selection);
+}
+
+.shadcn-editor
+  .tiptap.ProseMirror
+  .ProseMirror-selectednode:not(img):not(pre):not(.react-renderer) {
+  border-radius: var(--radius);
+  background-color: var(--editor-selection);
+}
+
+.shadcn-editor .tiptap.ProseMirror .ProseMirror-hideselection {
+  caret-color: transparent;
+}
+
+.shadcn-editor .tiptap.ProseMirror.resize-cursor {
+  cursor: col-resize;
+}
+
+/* Placeholder */
+.shadcn-editor
+  .is-empty[data-placeholder]:has(
+    > .ProseMirror-trailingBreak:only-child
+  )::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  inset-inline: 0;
+  height: 0;
+  color: var(--muted-foreground);
+  text-align: inherit;
+  pointer-events: none;
+}
+
+/* Drop cursor (rendered by ProseMirror at the document level) */
+.shadcn-editor .prosemirror-dropcursor-block,
+.shadcn-editor .prosemirror-dropcursor-inline {
+  width: 100%;
+  height: 0.1875rem;
+  margin-inline: -1px;
+  border-radius: 9999px;
+  background: var(--primary) !important;
+}
+
+/* Indent */
+.shadcn-editor .tiptap.ProseMirror [data-indent] {
+  margin-left: calc(24px * var(--tt-indent-level, 0));
+  transition: margin-left 0.2s ease-in-out;
+}
+
+/* Mentions and collaboration carets (when those extensions are added) */
+.shadcn-editor .tiptap.ProseMirror [data-type="mention"] {
+  display: inline-block;
+  color: var(--primary);
+}
+
+.shadcn-editor .tiptap.ProseMirror .collaboration-carets__caret {
+  position: relative;
+  margin-inline: -1px;
+  border-inline: 1px solid transparent;
+  word-break: normal;
+  pointer-events: none;
+}
+
+.shadcn-editor .tiptap.ProseMirror .collaboration-carets__label {
+  position: absolute;
+  top: -1.3em;
+  left: -1px;
+  padding: 0.125rem 0.375rem;
+  border-radius: calc(var(--radius) * 0.5);
+  border-bottom-left-radius: 0;
+  color: var(--background);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Search results (the extension's own CSS is turned off) */
+.shadcn-editor .find-and-replace-result {
+  border-radius: 2px;
+  background-color: color-mix(in oklab, var(--primary) 18%, transparent);
+}
+
+.shadcn-editor .find-and-replace-result-current {
+  background-color: color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+/* ------------------------------------------------------------------
+   Small screens
+   ------------------------------------------------------------------ */
+
+@media (max-width: 480px) {
+  .shadcn-editor .tiptap.ProseMirror {
+    padding: 1rem 1.5rem 30vh;
+  }
+
+  .shadcn-editor .simple-editor-search-and-replace {
+    top: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    max-height: calc(100% - 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shadcn-editor * {
+    transition: none !important;
+  }
+}

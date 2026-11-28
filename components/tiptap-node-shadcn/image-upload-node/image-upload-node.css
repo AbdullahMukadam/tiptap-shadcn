@@ -1,0 +1,214 @@
+/*
+ * Image upload node, shadcn edition. Plain CSS on shadcn tokens.
+ * The stock version tinted drag-over with a hardcoded blue; this one uses
+ * --primary.
+ */
+
+.tiptap-image-upload {
+  margin: 2rem 0;
+}
+
+.tiptap-image-upload input[type="file"] {
+  display: none;
+}
+
+/* Drop zone */
+.tiptap-image-upload-drag-area {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 1.5rem;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.tiptap-image-upload-drag-area:hover {
+  border-color: color-mix(in oklab, var(--foreground) 30%, var(--border));
+}
+
+.tiptap-image-upload-drag-area.drag-active {
+  border-color: var(--primary);
+  background-color: color-mix(in oklab, var(--primary) 5%, transparent);
+}
+
+.tiptap-image-upload-drag-area.drag-over {
+  border-color: var(--primary);
+  background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+}
+
+.tiptap.ProseMirror.ProseMirror-focused
+  .ProseMirror-selectednode
+  .tiptap-image-upload-drag-area {
+  border-color: var(--primary);
+}
+
+.tiptap-image-upload-dropzone {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 3.125rem;
+  height: 3.75rem;
+  user-select: none;
+}
+
+.tiptap-image-upload-dropzone-rect-primary {
+  position: absolute;
+  color: var(--muted);
+}
+
+.tiptap-image-upload-dropzone-rect-secondary {
+  position: absolute;
+  top: 0;
+  right: 0.25rem;
+  bottom: 0;
+  color: var(--border);
+}
+
+.tiptap-image-upload-icon-container {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: calc(var(--radius) * 1.5);
+  background-color: var(--primary);
+}
+
+.tiptap-image-upload-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--primary-foreground);
+}
+
+.tiptap-image-upload-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  user-select: none;
+}
+
+.tiptap-image-upload-text {
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.tiptap-image-upload-text em {
+  font-style: normal;
+  text-decoration: underline;
+}
+
+.tiptap-image-upload-subtext {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: normal;
+}
+
+/* File previews */
+.tiptap-image-upload-previews {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tiptap-image-upload-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tiptap-image-upload-header span {
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.tiptap-image-upload-preview {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.tiptap-image-upload-progress {
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in oklab, var(--primary) 12%, transparent);
+  transition: all 300ms ease-out;
+}
+
+.tiptap-image-upload-preview-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.tiptap-image-upload-file-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 2rem;
+}
+
+.tiptap-image-upload-file-icon {
+  padding: 0.5rem;
+  border-radius: calc(var(--radius) * 1.5);
+  background-color: var(--primary);
+}
+
+.tiptap-image-upload-file-icon svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--primary-foreground);
+}
+
+.tiptap-image-upload-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.tiptap-image-upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tiptap-image-upload-progress-text {
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .tiptap-image-upload-drag-area {
+    padding: 1.5rem 1rem;
+  }
+
+  .tiptap-image-upload-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .tiptap-image-upload-preview-content {
+    padding: 0.75rem;
+  }
+}
