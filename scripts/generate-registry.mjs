@@ -9,7 +9,10 @@ import { readFileSync, statSync, writeFileSync } from "node:fs"
 import { dirname, join, normalize } from "node:path"
 
 const ENTRY = "components/tiptap-templates/simple-shadcn/simple-editor.tsx"
-const DEMO_PAGE = { path: "app/shadcn/page.tsx", target: "app/editor/page.tsx" }
+const DEMO_PAGE = {
+  path: "registry/editor-page.tsx",
+  target: "app/editor/page.tsx",
+}
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8"))
 const versionOf = (name) => {

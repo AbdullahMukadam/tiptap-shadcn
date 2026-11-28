@@ -408,7 +408,7 @@
     },
     {
       "path": "components/tiptap-ui-primitive-shadcn/separator/index.tsx",
-      "content": "\"use client\"\n\nimport { Separator as UISeparator } from \"@/components/ui/separator\"\nimport { cn } from \"@/lib/utils\"\n\n/* Tiptap's Separator (vertical by default, `decorative`) over shadcn's. */\n\nexport type Orientation = \"horizontal\" | \"vertical\"\n\nexport function Separator({\n  decorative,\n  orientation = \"vertical\",\n  className,\n  ...props\n}: React.ComponentProps<typeof UISeparator> & {\n  orientation?: Orientation\n  decorative?: boolean\n}) {\n  return (\n    <UISeparator\n      orientation={orientation}\n      className={cn(orientation === \"vertical\" && \"h-5 self-center\", className)}\n      {...(decorative ? { role: \"none\" } : {})}\n      {...props}\n    />\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { Separator as UISeparator } from \"@/components/ui/separator\"\nimport { cn } from \"@/lib/utils\"\n\n/* Tiptap's Separator (vertical by default, `decorative`) over shadcn's. */\n\nexport type Orientation = \"horizontal\" | \"vertical\"\n\nexport function Separator({\n  decorative,\n  orientation = \"vertical\",\n  className,\n  ...props\n}: React.ComponentProps<typeof UISeparator> & {\n  orientation?: Orientation\n  decorative?: boolean\n}) {\n  return (\n    <UISeparator\n      orientation={orientation}\n      className={cn(\n        // shadcn's separator stretches vertically (data-vertical:self-stretch).\n        // The override needs the same variant or it loses, pinning the line\n        // to the top of the toolbar.\n        orientation === \"vertical\" &&\n          \"data-vertical:h-6 data-vertical:self-center\",\n        className\n      )}\n      {...(decorative ? { role: \"none\" } : {})}\n      {...props}\n    />\n  )\n}\n",
       "type": "registry:file",
       "target": "components/tiptap-ui-primitive-shadcn/separator/index.tsx"
     },
@@ -743,8 +743,8 @@
       "target": "lib/tiptap-utils.ts"
     },
     {
-      "path": "app/shadcn/page.tsx",
-      "content": "import { SimpleEditor } from \"@/components/tiptap-templates/simple-shadcn/simple-editor\"\n\nexport default function Page() {\n  return (\n    <div className=\"h-svh\">\n      <SimpleEditor />\n    </div>\n  )\n}\n",
+      "path": "registry/editor-page.tsx",
+      "content": "import { SimpleEditor } from \"@/components/tiptap-templates/simple-shadcn/simple-editor\"\n\n// Demo page installed by the registry at app/editor/page.tsx.\nexport default function Page() {\n  return (\n    <div className=\"h-svh\">\n      <SimpleEditor />\n    </div>\n  )\n}\n",
       "type": "registry:page",
       "target": "app/editor/page.tsx"
     }

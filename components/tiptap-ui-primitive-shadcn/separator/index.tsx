@@ -19,7 +19,14 @@ export function Separator({
   return (
     <UISeparator
       orientation={orientation}
-      className={cn(orientation === "vertical" && "h-5 self-center", className)}
+      className={cn(
+        // shadcn's separator stretches vertically (data-vertical:self-stretch).
+        // The override needs the same variant or it loses, pinning the line
+        // to the top of the toolbar.
+        orientation === "vertical" &&
+          "data-vertical:h-6 data-vertical:self-center",
+        className
+      )}
       {...(decorative ? { role: "none" } : {})}
       {...props}
     />

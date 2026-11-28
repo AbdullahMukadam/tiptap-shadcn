@@ -631,7 +631,7 @@
           "target": "lib/tiptap-utils.ts"
         },
         {
-          "path": "app/shadcn/page.tsx",
+          "path": "registry/editor-page.tsx",
           "target": "app/editor/page.tsx",
           "type": "registry:page"
         }
